@@ -10,7 +10,20 @@ Ok Let's Get the URL for getting permission in Linkedin website.
 
 **Get The Authorize URL:**
 ```C#
-Var AuthorizeUrl = Linkedin.Authenticating.GetLinkedinAuthorizationURL(ClientId, CallBackURL)
+var AuthorizeUrl = Linkedin.Authenticating.GetLinkedinAuthorizationURL(ClientId, CallBackURL)
 ```
+**Note:** For use some permission first you need to go in your <a href="https://www.linkedin.com/developer/apps"> application Page</a> in Linkedin. and checked them:
+![](https://kookkon.com/images/git1.png)
+
+***
+
+After getting permission from Linkedin, Linkedin website will redirect you to your CallBackURL and gets you 2 parameters:
+"code" and "state".
+You need to exchange code and your app keys for an Access Token.
+To do that you have to Call this method:
+```C#
+var Result = await Linkedin.Authenticating.GetAccessTokenAsync(ClientId, ClientSecretId, code, CallbackUrl);
+```
+
 
 
