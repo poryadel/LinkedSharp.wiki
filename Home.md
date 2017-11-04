@@ -8,7 +8,7 @@ I strongly recommend to read <a href="https://developer.linkedin.com/docs">Linke
 ## Authenticating ##
 Ok Let's Get the URL for getting permission in Linkedin website.
 
-Get The Authorize URL:
+**Get The Authorize URL:**
 ```C#
 Var AuthorizeUrl = Linkedin.Authenticating.GetLinkedinAuthorizationURL(ClientId, CallBackURL)
 ```
