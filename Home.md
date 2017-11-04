@@ -32,5 +32,5 @@ In this class you can see AccessToken that lives until `ActiveUntil` DateTime.
 After all you can check that your AccessToken is valid to use or not with `TokenValidationAsync` method:
 
 ```C#
-var isOkay = await Linkedin.Authenticating.TokenValidationAsync(AccessToken);
+bool isOkay = await Linkedin.Authenticating.TokenValidationAsync(AccessToken);
 ```
