@@ -24,9 +24,9 @@ To do that you have to Call this method:
 ```C#
 var Result = await Linkedin.Authenticating.GetAccessTokenAsync(ClientId, ClientSecretId, code, CallbackUrl);
 ```
-If your Keys and code are valid, this method gives you a class of "**LinkedInAccessTokenResponse**":
+If your Keys and code are valid, this method gives you a class of `LinkedInAccessTokenResponse`:
 
 ![](https://kookkon.com/images/git2.png)
 
-
+In this class you can see AccessToken that lives until `ActiveUntil` DateTime.
 
