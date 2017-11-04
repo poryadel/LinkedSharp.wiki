@@ -84,4 +84,20 @@ For do that you have to create an object from `LinkedInContentPost` Class.
                     }
                 };
 ```
-In `LinkedInContentPost` class you have to set an object that named `content`. that's a class in `Linkedin` namespace named `Content`
+In `LinkedInContentPost` class you have to set an object that named `content`. that's a class in `Linkedin` namespace named `Content` that has some fields:
+* **title:** The title of the content being shared. **It has 200 chars limits!**
+* **description:** The description of the content being shared. **It has 256 chars limits!**
+* **submittedUrl:** A fully qualified URL for the content being shared.
+* **submittedImageUrl:** A fully qualified URL to a thumbnail image to accompany the shared content. **The image should be at least 80 x 150px for best results.**
+
+**Note:** All `comment` field in `LinkedInContentPost` or `LinkedInTextPost` has 700 chars limits.
+
+After creating your post content object you can just pass the content object and AccessToken to `UpdateStatusAsync` for share your content to your account.
+**Example:**
+```C#
+                var Result = await Linkedin.Post.UpdateStatusAsync("AccessToken", newpost);
+```
+If your content post to Linkedin successfully, `UpdateStatusAsync` returns you an object from `ResponsePost` that has 3 fields:
+* **updateKey:** The `updateKey` is a unique ID for the shared content posting that was just created. 
+* **updateURL:** The `updateURL` value is a direct link to the newly shared content on LinkedIn.com that you can direct the user's web browser to.
+* **JsonResult:** If you set the third parameter of `UpdateStatusAsync` (Optional) `True`, you get the exact JSON that Linkedin gives to you. you can use this for checking errors!
