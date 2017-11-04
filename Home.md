@@ -35,4 +35,53 @@ After all you can check that your AccessToken is valid to use or not with `Token
 bool isOkay = await Linkedin.Authenticating.TokenValidationAsync(AccessToken);
 ```
 ***
-## Share In Linkedin ##
+## Share To Linkedin ##
+For Sharing text content to Linkedin you have to create object from class `LinkedInTextPost`.
+it has some field that <a href="https://developer.linkedin.com/docs/share-on-linkedin">Linkedin API Doc</a> can told you better.
+
+**This is an example for creating object for text post in linkedin:**
+```C#
+Linkedin.LinkedInTextPost newPost = new Linkedin.LinkedInTextPost()
+{
+      comment = text,
+      visibility = new Linkedin.Visibility
+      {
+          code = "anyone"
+      }
+};
+```
+In the `LinkedInTextPost` Class, you have to set an object that named `visibility`. That's a collection of visibility information about the share.
+
+**One of the following values:**
+* **anyone**:  Share will be visible to all members.
+* **connections-only**:  Share will only be visible to connections of the member performing the share.
+ 
+This field is required in all sharing calls.
+
+***
+
+## Sharing media base content to Linkedin:
+
+Linkedin dose not support to share media (Image or video) directly to Linkedin via API.
+But you can set a card that has Image, Link, Title and description.
+For do that you have to create an object from `LinkedInContentPost` Class.
+**This is an example for creating object for media base post in linkedin:**
+
+```C#
+                Linkedin.LinkedInContentPost newpost = new Linkedin.LinkedInContentPost()
+                {
+                    comment = text,
+                    visibility = new Linkedin.Visibility
+                    {
+                        code = "anyone"
+                    },
+                    content = new Linkedin.Content
+                    {
+                        description = descTitle,
+                        title = "Video Attachment",
+                        submittedUrl = VideoFileThumbnail,
+                        submittedImageUrl = ImageThumbnalclientAddress
+                    }
+                };
+```
+In `LinkedInContentPost` class you have to set an object that named `content`. that's a class in `Linkedin` namespace named `Content`
